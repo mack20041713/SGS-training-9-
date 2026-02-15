@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <base target="_top">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f3faf5;
+      display: flex;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .container {
+      background: #ffffff;
+      width: 100%;
+      max-width: 520px;
+      padding: 35px;
+      border-radius: 12px;
+      box-shadow: 0 5px 18px rgba(0,0,0,0.08);
+      border-top: 5px solid #2e7d32;
+    }
+
+    h2 {
+      text-align: center;
+      color: #2e7d32;
+      margin-bottom: 25px;
+    }
+
+    label {
+      display: block;
+      margin-top: 18px;
+      font-weight: 600;
+      color: #2e7d32;
+      font-size: 14px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 6px;
+      border: 1px solid #c8e6c9;
+      font-size: 14px;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 25px;
+      width: 100%;
+      padding: 12px;
+      background: #2e7d32;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 15px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #1b5e20;
+    }
+
+    .thankyou {
+      text-align: center;
+      color: #2e7d32;
+      font-size: 18px;
+      margin-top: 25px;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>교육에 적극적인 참여 감사합니다.</h2>
+
+  <form id="surveyForm">
+
+    <label>작성자 이름</label>
+    <input type="text" id="name" required>
+
+    <label>참여일</label>
+    <input type="date" id="date" required>
+
+    <label>과정명</label>
+    <input type="text" id="course" required>
+
+    <label>새롭게 알게 된 점</label>
+    <textarea id="learned" rows="3" required></textarea>
+
+    <label>소감</label>
+    <textarea id="impression" rows="3" required></textarea>
+
+    <label>꼭 적용하고 싶은 점</label>
+    <textarea id="apply" rows="3" required></textarea>
+
+    <button type="button" onclick="submitForm()">설문 제출</button>
+
+  </form>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+function submitForm() {
+
+  const data = {
+    name: document.getElementById("name").value,
+    date: document.getElementById("date").value,
+    course: document.getElementById("course").value,
+    learned: document.getElementById("learned").value,
+    impression: document.getElementById("impression").value,
+    apply: document.getElementById("apply").value
+  };
+
+  google.script.run.withSuccessHandler(function() {
+    document.getElementById("surveyForm").style.display = "none";
+    document.getElementById("result").innerHTML =
+      "<div class='thankyou'>🌿 다음 교육에 또 만나요~<br>소중한 의견 진심으로 감사합니다.</div>";
+  }).saveSurvey(data);
+}
+</script>
+
+</body>
+</html>
